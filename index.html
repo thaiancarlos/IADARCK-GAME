@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IADARCK GAME</title>
+    <style>
+        * {
+            margin: 0; 
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #38bdf8;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 2rem;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(30, 41, 59, 0.7);
+            border: 2px solid rgba(148, 163, 184, 0.2);
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            color: #e2e8f0;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3);
+        }
+
+        .search-bar input::placeholder {
+            color: #94a3b8;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::before {
+            content: "🎮";
+            font-size: 2.5rem;
+        }
+
+        /* Game Grid */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Game Card */
+        .game-card {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.2);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .game-card:hover .game-image {
+            transform: scale(1.03);
+        }
+
+        .game-content {
+            padding: 1.5rem;
+        }
+
+        .game-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #f8fafc;
+        }
+
+        .game-developer {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .game-description {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .game-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: rgba(15, 23, 42, 0.5);
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+        }
+
+        .star {
+            color: #fbbf24;
+            font-size: 1.1rem;
+        }
+
+        .rating-text {
+            font-size: 0.9rem;
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        /* Enter Button - Mais bonito possível! */
+        .enter-btn {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0d9488 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.75rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.5);
+        }
+
+        .enter-btn:active {
+            transform: translateY(1px);
+        }
+
+        .enter-btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .enter-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Featured Section */
+        .featured-section {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.2) 0%, rgba(13, 148, 136, 0.2) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .featured-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .featured-image {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .featured-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #f8fafc;
+        }
+
+        .featured-info p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #e2e8f0;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0d9488 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-bar {
+                margin: 0;
+                max-width: 100%;
+            }
+
+            .featured-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .featured-image {
+                width: 200px;
+                height: 200px;
+            }
+
+            .game-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(15, 23, 42, 0.7);
+            color: #e2e8f0;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer a {
+            color: #38bdf8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+            color: #7dd3fc;
+        }
+
+
+
+        /* Intro Tela Cheia */
+#intro {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+  background: linear-gradient(-45deg, #4e4f51, #dbdfe0, #3f6e94, #606161);
+  background-size: 400% 400%;
+  animation: gradientMove 6s ease infinite, fadeOut 2s ease 4s forwards;
+}
+
+.intro-content {
+  text-align: center;
+  animation: popUp 3s ease forwards;
+}
+
+#intro h4 {
+  font-size:3.5rem;
+  background: linear-gradient(90deg, #3f5b86, #3b8297);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  opacity: 0;
+  animation: fadeIn 3s ease forwards;
+}
+
+#intro p {
+  color: #8383aa;
+  margin-top: 20px;
+  font-size: 1.3rem;
+  opacity: 0;
+  animation: fadeIn 2s ease 1s forwards;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes popUp {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.oi{
+    text-align: center;
+}.container-imagens {
+    /* Define o container como um Flexbox */
+    display: flex;
+
+    /* Centraliza os itens horizontalmente */
+    justify-content: center;
+
+    /* Adiciona um espaço entre as imagens, se necessário */
+    gap: 10px;
+}
+
+/* Opcional: Estilos para as imagens */
+.container-imagens img {
+    /* Garante que as imagens não passem da largura do container */
+    max-width: 100%;
+
+    /* Altura automática para manter a proporção */
+    height: auto;
+}
+.kk{
+    text-align: center;
+}
+/* Centralizando o botão dentro de sua própria div */
+
+.pt{
+    text-align: center;
+    
+}
+    </style>
+</head>
+<body>
+  
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-content">
+    <div class="oi"><img src="po.png"  width="300px"></div>
+    <h4>IADARCK</h4>
+    <p>Ressurgindo com inovação</p>
+  </div>
+</div>
+
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">🎮 IADARCK GAME</a>
+            <div class="search-bar">
+                <input type="text" placeholder="Pesquisar jogos..." id="searchInput">
+            </div>
+            <div class="user-actions">
+                <span style="color: #666; cursor: pointer;">👤 Entrar</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Featured Game -->
+        <section class="featured-section">
+            <div class="featured-content">
+                <img src="ppttt.jpg" alt="Jogo em Destaque" class="featured-image">
+                <div class="featured-info">
+                    <h2>Dragon's Quest: Epic Adventure</h2>
+                    <p>Embarque em uma jornada épica pelo reino dos dragões. Com gráficos deslumbrantes e uma história envolvente, este RPG vai cativar sua imaginação por horas!</p>
+                    <button class="enter-btn" onclick="playGame('dragons-quest')">
+                        <span>Enter</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <div class="categories">
+            <button class="category-btn active" onclick="filterCategory('all')">Todos</button>
+            <button class="category-btn" onclick="filterCategory('action')">Ação</button>
+            <button class="category-btn" onclick="filterCategory('adventure')">Aventura</button>
+            <button class="category-btn" onclick="filterCategory('puzzle')">Quebra-cabeça</button>
+            <button class="category-btn" onclick="filterCategory('racing')">Corrida</button>
+        </div>
+
+        <!-- Games Section -->
+        <section>
+            <h1 class="section-title">Jogos Populares</h1>
+            <div class="game-grid" id="gameGrid">
+                <!-- Game 1 -->
+                <div class="game-card" data-category="action">
+                    <img src="rrg.jpg" alt="Space Warriors" class="game-image">
+                    <div class="game-content">
+                        <h3 class="game-title">Space Warriors</h3>
+                        <p class="game-developer">Galaxy Studios</p>
+                        <p class="game-description">Defenda a galáxia contra hordas de alienígenas em missões cheias de ação. Com armas poderosas e naves incríveis!</p>
+                        <div class="game-footer">
+                            <div class="rating">
+                                <span class="star">⭐</span>
+                                <span class="rating-text">4.8</span>
+                            </div>
+                            <button class="enter-btn" onclick="playGame('space-warriors')">
+                                <span>Enter</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 2 -->
+                <div class="game-card" data-category="adventure">
+                    <img src="hhtp.jpg" alt="Mystic Forest" class="game-image">
+                    <div class="game-content">
+                        <h3 class="game-title">Mystic Forest</h3>
+                        <p class="game-developer">Dream Works Games</p>
+                        <p class="game-description">Explore uma floresta mágica cheia de mistérios e criaturas fantásticas. Descubra segredos antigos e salve o reino!</p>
+                        <div class="game-footer">
+                            <div class="rating">
+                                <span class="star">⭐</span>
+                                <span class="rating-text">4.6</span>
+                            </div>
+                            <button class="enter-btn" onclick="playGame('mystic-forest')">
+                                <span>Enter</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 3 -->
+                <div class="game-card" data-category="puzzle">
+                    <img src="cdd.jpg" alt="Puzzle Master" class="game-image">
+                    <div class="game-content">
+                        <h3 class="game-title">Puzzle Master</h3>
+                        <p class="game-developer">Brain Games Inc</p>
+                        <p class="game-description">Desafie sua mente com quebra-cabeças cada vez mais complexos. Perfeito para treinar o cérebro!</p>
+                        <div class="game-footer">
+                            <div class="rating">
+                                <span class="star">⭐</span>
+                                <span class="rating-text">4.4</span>
+                            </div>
+                            <button class="enter-btn" onclick="playGame('puzzle-master')">
+                                <span>Enter</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 4 -->
+                <div class="game-card" data-category="racing">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop" alt="Speed Racers" class="game-image">
+                    <div class="game-content">
+                        <h3 class="game-title">Speed Racers</h3>
+                        <p class="game-developer">Turbo Studios</p>
+                        <p class="game-description">Sinta a adrenalina das corridas mais rápidas! Personalize seu carro e vença em pistas desafiadoras.</p>
+                        <div class="game-footer">
+                            <div class="rating">
+                                <span class="star">⭐</span>
+                                <span class="rating-text">4.7</span>
+                            </div>
+                            <button class="enter-btn" onclick="playGame('speed-racers')">
+                                <span>Enter</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 5 -->
+                <div class="game-card" data-category="action">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop" alt="Ninja Strike" class="game-image">
+                    <div class="game-content">
+                        <h3 class="game-title">Ninja Strike</h3>
+                        <p class="game-developer">Shadow Games</p>
+                        <p class="game-description">Torne-se um ninja lendário! Use suas habilidades em artes marciais para derrotar inimigos poderosos.</p>
+                        <div class="game-footer">
+                            <div class="rating">
+                                <span class="star">⭐</span>
+                                <span class="rating-text">4.9</span>
+                            </div>
+                            <button class="enter-btn" onclick="playGame('ninja-strike')">
+                                <span>Enter</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 6 -->
+                <div class="game-card" data-category="adventure">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=400&h=300&fit=crop" alt="Ocean Explorer" class="game-image">
+                    <div class="game-content">
+                        <h3 class="game-title">Ocean Explorer</h3>
+                        <p class="game-developer">Deep Blue Studios</p>
+                        <p class="game-description">Mergulhe nas profundezas do oceano e descubra civilizações perdidas. Encontre tesouros escondidos!</p>
+                        <div class="game-footer">
+                            <div class="rating">
+                                <span class="star">⭐</span>
+                                <span class="rating-text">4.5</span>
+                            </div>
+                            <button class="enter-btn" onclick="playGame('ocean-explorer')">
+                                <span>Enter</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Releases -->
+        <section>
+            <h1 class="section-title">Lançamentos</h1>
+            <div class="game-grid">
+                <!-- Game 7 -->
+                <div class="game-card" data-category="action">
+                    <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400&h=300&fit=crop" alt="Cyber Warriors" class="game-image">
+                    <div class="game-content">
+                        <h3 class="game-title">Cyber Warriors</h3>
+                        <p class="game-developer">Future Tech Games</p>
+                        <p class="game-description">Lute contra robôs rebeldes em um mundo cyberpunk. A humanidade depende de você!</p>
+                        <div class="game-footer">
+                            <div class="rating">
+                                <span class="star">⭐</span>
+                                <span class="rating-text">4.3</span>
+                            </div>
+                            <button class="enter-btn" onclick="playGame('cyber-warriors')">
+                                <span>Enter</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 8 -->
+                <div class="game-card" data-category="puzzle">
+                    <img src="https://images.unsplash.com/photo-1606092195730-5d3b2cfba43d?w=400&h=300&fit=crop" alt="Mind Bender" class="game-image">
+                    <div class="game-content">
+                        <h3 class="game-title">Mind Bender</h3>
+                        <p class="game-developer">Logic Masters</p>
+                        <p class="game-description">Quebre a lógica convencional! Desafios mentais que vão além do comum.</p>
+                        <div class="game-footer">
+                            <div class="rating">
+                                <span class="star">⭐</span>
+                                <span class="rating-text">4.2</span>
+                            </div>
+                            <button class="enter-btn" onclick="playGame('mind-bender')">
+                                <span>Enter</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Game Store. Todos os direitos reservados.</p>
+        <p>Feito com ❤️ para gamers</p>
+    </footer>
+
+    <script>
+        // Função para filtrar por categoria
+        function filterCategory(category) {
+            const buttons = document.querySelectorAll('.category-btn');
+            const games = document.querySelectorAll('.game-card');
+            
+            // Atualizar botões ativos
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filtrar jogos
+            games.forEach(game => {
+                if (category === 'all' || game.dataset.category === category) {
+                    game.style.display = 'block';
+                } else {
+                    game.style.display = 'none';
+                }
+            });
+        }
+
+        // Função para jogar o jogo
+        function playGame(gameId) {
+            // Adicionar animação de carregamento
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<span class="loading"></span> Carregando...';
+            button.disabled = true;
+            
+            // Simular carregamento
+            setTimeout(() => {
+                alert(`Iniciando ${gameId}... Boa diversão! 🎮`);
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 1500);
+        }
+
+        // Pesquisa em tempo real
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const games = document.querySelectorAll('.game-card');
+            
+            games.forEach(game => {
+                const title = game.querySelector('.game-title').textContent.toLowerCase();
+                const description = game.querySelector('.game-description').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    game.style.display = 'block';
+                } else {
+                    game.style.display = 'none';
+                }
+            });
+        });
+
+        // Adicionar efeito de hover nos cards
+        document.querySelectorAll('.game-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Animação suave ao rolar
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.game-card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const cardVisible = 150;
+                
+                if (cardTop < window.innerHeight - cardVisible) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Inicializar animações
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.game-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
